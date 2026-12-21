@@ -1,25 +1,35 @@
 <?php
 
-// nilai: 4 mahasiswa x 3 komponen
+// penjualan: 3 toko x 3 produk
 
-$nilai = [[80,70,90], [60,75,65], [90,85,95], [70,60,80]];
+$penjualan = [
+    [10, 5, 8],
+    [7, 9, 4],
+    [12, 3, 6]
+];
 
-$bobot = [[20], [30], [50]];   // 3 x 1 (persen)
+// harga: 3 produk x 1
+
+$harga = [
+    [5000],
+    [8000],
+    [3000]
+];
 
 $C = [];
 
-for ($i = 0; $i < 4; $i++) {
+for ($i = 0; $i < 3; $i++) {
 
     $C[$i][0] = 0;
 
     for ($k = 0; $k < 3; $k++) {
 
-        $C[$i][0] += $nilai[$i][$k] * $bobot[$k][0];
+        $C[$i][0] += $penjualan[$i][$k] * $harga[$k][0];
 
     }
 
-    $akhir = $C[$i][0] / 100;
-
-    echo "Mahasiswa " . ($i + 1) . ": $akhir\n";
+    echo "Pendapatan Toko " . ($i + 1) . ": " . number_format($C[$i][0], 0, ',', '.') . "\n";
 
 }
+
+?>
